@@ -5,13 +5,15 @@
 #include <netinet/ip_icmp.h>
 #include <stdlib.h>
 #include <err.h> 
+#include <stdio.h>
+#include <unistd.h>
 
 uint16_t checksum(void *addr, size_t len) ;
 
 int main() {
     
     struct sockaddr_in addr ; 
-    const char *restrict src = "172.30.196.135";
+    const char *restrict src = "172.30.160.1";
 
     /* Allocating the Payload */
 
@@ -38,10 +40,10 @@ int main() {
     icmp->checksum          = 0 ; 
     icmp->un.echo.id        =  htons(getpid());
     icmp->un.echo.sequence  = htons(1); 
-
-    icmp->checksum      = checksum(msg , msglen) ; 
     
     memcpy(msg + sizeof(struct icmphdr), payload, sizeof(payload));
+    icmp->checksum      = checksum(msg , msglen) ; 
+    
     /* Resolving the addres */
 
     int u_addr = inet_pton(addr.sin_family, src, &addr.sin_addr);
@@ -56,12 +58,13 @@ int main() {
         err(EX_OSERR, "socket");
     }
 
-    int res = sendto(sockaf , msg , msglen , 0, &addr , sizeof(addr));
+    int res = sendto(sockaf , msg , msglen , 0, (struct sockaddr *)&addr , sizeof(addr));
 
     if (res == -1 ) {
         err(EX_OSERR, "socket");
     }
     
+    printf("%d\n", res);
     free(msg);
     return  0; 
 
