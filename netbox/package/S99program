@@ -1,0 +1,21 @@
+#!/bin/sh
+DAEMON = /usr/bin/arm64_program
+
+case "$1" in 
+    start)
+        echo "Starting PING APP program "
+        start-stop-daemon -S -b -x $DAEMON 
+        ;;
+    stop)
+        echo "Stopping PING APP program "
+        start-stop-daemon -K -x $DAEMON 
+        ;;
+    restart)
+        $0 stop 
+        $0 start 
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1 
+esac
+exit 0 

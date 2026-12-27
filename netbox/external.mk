@@ -1,0 +1,1 @@
+include $(BR2_EXTERNAL_NETBOX_PATH)/package/Config.in

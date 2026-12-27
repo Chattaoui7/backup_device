@@ -1,0 +1,2 @@
+config BR2_PACKAGE_NETBOX
+    bool "Network supervisor program"
