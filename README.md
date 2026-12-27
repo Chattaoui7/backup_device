@@ -13,7 +13,7 @@ A small, reproducible Linux device built with Buildroot that watches a remote pi
 
 
 ## Tools 
-
+```text
 make GNU Make 4.3
 gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 buildroot => old stable version  2026.08.x 
@@ -21,9 +21,9 @@ buildroot => old stable version  2026.08.x
 git version 2.56.0
 QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
 Python 3.14.2
-
+```
 ## Quick start : 
- 
+ ```text
 sudo apt-get update && sudo apt-get install -y \
   build-essential git wget curl unzip rsync bc cpio file python3 \
   libncursesw5-dev gawk flex bison texinfo libssl-dev \
@@ -35,10 +35,10 @@ cd buildroot
 make 
 
 ./buildroot/output/images/start-qemu.sh
-
+```
 
 ## HOW Package get call while building : 
-
+```text
 BR2_EXTERNAL set in .config
         ↓
 Buildroot includes external.mk
@@ -56,3 +56,4 @@ supervisor.mk compiles + installs to output/target/
 output/target/ is packed into output/images/rootfs.ext4
         ↓
 QEMU boots the image → your supervisor runs
+```
